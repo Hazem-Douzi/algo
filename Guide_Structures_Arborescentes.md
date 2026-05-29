@@ -178,17 +178,33 @@ C'est LE point sur lequel on te piégera en examen. Apprends-les par cœur avec 
         5
        / \
       2   9
-     / \   \
-    1   4   8   ← attention : 8 < 9, OK, et 8 > 5, OK
+     / \  /
+    1   4 8     ← 8 est fils GAUCHE de 9 : on doit avoir 5 < 8 < 9 ✓
 ```
+Vérification :
+- 8 est dans le sous-arbre **droit** de 5 → on doit avoir 8 > 5 ✓
+- 8 est dans le sous-arbre **gauche** de 9 → on doit avoir 8 < 9 ✓
 
-**Arbre B — pas un ABR ❌**
+**Arbre B — pas un ABR ❌ (piège classique)**
 ```
         5
        / \
       2   9
      / \   \
-    1   7   8     ← 7 est dans le sous-arbre gauche de 5, mais 7 > 5 → INVALIDE
+    1   4   8   ← 8 est fils DROIT de 9 : il faudrait 8 > 9, or 8 < 9 → INVALIDE
+```
+
+⚠️ **Erreur fréquente** : se contenter de vérifier la règle avec le parent direct (8 > 5 et 8 < 9 semblent "ok"). Mais la règle dit que dans le sous-arbre **droit** de 9, **toutes les valeurs doivent être > 9**.
+
+> **La règle "transitive" :** pour chaque nœud, regarde **tous les ancêtres**. À chaque virage à GAUCHE depuis un ancêtre `A`, la valeur doit être < A ; à chaque virage à DROITE, > A. Le nœud doit respecter **toutes** ces inégalités.
+
+**Arbre C — pas un ABR ❌**
+```
+        5
+       / \
+      2   9
+     / \
+    1   7         ← 7 est dans le sous-arbre gauche de 5, mais 7 > 5 → INVALIDE
 ```
 
 > **Astuce détection rapide :** fais un **parcours infixe**. Si le résultat n'est **pas trié en ordre croissant**, ce n'est pas un ABR.
